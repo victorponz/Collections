@@ -1,0 +1,47 @@
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
+
+public class EvaluarExpresion {
+
+    public static String evaluarExpresion(String expresionAritmetica) {
+        String[] expresion = expresionAritmetica.split(" ");
+        Stack<Integer> pila = new Stack<>();
+        int n1, n2;
+
+        for (int i = 0; i < expresion.length; i++) {
+            switch (expresion[i]) {
+                case "+":
+                    n2 = pila.pop();
+                    n1 = pila.pop();
+                    pila.push(n1 + n2);
+                    break;
+                case "-":
+                    n2 = pila.pop();
+                    n1 = pila.pop();
+                    pila.push(n1 - n2);
+                    break;
+                case "/":
+                    try {
+                        n2 = pila.pop();
+                        n1 = pila.pop();
+                        pila.push(n1 / n2);
+                    } catch (ArithmeticException e) {
+                        return "ERROR";
+                    }
+                    break;
+                case "*":
+                    n2 = pila.pop();
+                    n1 = pila.pop();
+                    pila.push(n1 * n2);
+                    break;
+                default:
+                    int num = Integer.parseInt(expresion[i]);
+                    pila.push(num);
+                    break;
+            }
+
+        }
+        return String.valueOf(pila.pop());
+    }
+}
