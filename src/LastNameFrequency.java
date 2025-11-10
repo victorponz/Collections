@@ -16,6 +16,8 @@ public class LastNameFrequency {
 
         reader = new BufferedReader(new FileReader("resources/files/LastnameFrequencies.csv"));
         while ((line = reader.readLine()) != null) {
+            // Cogemos la línea y comprobamos si al dividirla por `,` paracen exactamente 2 campos.
+            // Hay algunas líneas que están mal formateada
             elements = line.split(",");
             if (elements.length == 2) {
                 //Hemos de quitar los puntos de los números.
