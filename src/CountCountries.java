@@ -9,13 +9,16 @@ public class CountCountries {
         BufferedReader reader = new BufferedReader(new FileReader("resources/files/Colfuturo-Seleccionados.csv"));
         String line;
         String[] splittedLine;
-        StringBuffer sb = new StringBuffer();
-        //La primera línea no nos interesa porque están los nombres de columna
-        line = reader.readLine();
+        // La primera línea no nos interesa porque están los nombres de columna
+        // Así que la leo pero no hago uso
+        reader.readLine();
         while ((line = reader.readLine()) != null) {
+            // Dividimos la línea donde los campos están separados por comas
             splittedLine = line.split(",");
-            //el 7º del csv guarda el país del alumno   
-            map.put(splittedLine[6], map.getOrDefault(splittedLine[6] , 0) + 1);
+
+            map.put(splittedLine[6], // y el 7º campo del csv guarda el país del alumno
+                    map.getOrDefault(splittedLine[6] , 0)  // si no está, se inicia a 0
+                    + 1); // Y se suma 1 esté o no esté el país
         }
         reader.close();
         return map;
