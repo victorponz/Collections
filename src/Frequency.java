@@ -7,15 +7,9 @@ public class Frequency {
         Integer freq;
 
         for(String word : words) {
-            freq = mapa.get(word);
-            mapa.put(word, (freq == null) ? 1 : freq + 1);
-            /*
-            La sentencia de arriba se llama operador ternario y equivale al siguiente if..else
-            if (freq == null)
-                mapa.put(word, 1);
-            else
-                mapa.put(word, freq + 1);
-            */
+            mapa.put(word,
+                    mapa.getOrDefault(word, 0) // Cogemos el valor de frecuencia o 0 si no existe esa clave
+                            + 1); // Y ahora sumamos 1 independientemente de si estaba o no
         }
         return mapa;
     }
