@@ -19,7 +19,9 @@ public class Portales {
         int diff, min = Integer.MAX_VALUE;
         int index = 0;
         for (int i = 0; i < portals.size(); i++) {
-            //Calcular el mínimo desde el actual
+            // Calcular el mínimo desde el actual y en valor absoluto
+            // Como está ordenador de menor a mayor, si dos portales están a la misma distancia
+            // el siguiente será el mayor
             diff = Math.abs(portals.get(i) - desde);
             if (diff <= min ){
                 min = diff;
