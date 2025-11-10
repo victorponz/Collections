@@ -9,6 +9,13 @@ public class Parentesis {
         char c;
 
         for (int i = 0; i < cadena.length(); i++) {
+            /*
+                La idea es:
+                * cada vez que encuentro un signo de apertura, lo añado a la pila
+                * cuando encuentro uno de cierre, saco el primero de la pila y compruebo si es la pareja
+                del que he sacado. Si no es así, acabo porque está mal
+             */
+
             c = cadena.charAt(i);
             if (c == '{' || c == '[' || c == '(') {
                 cola.addLast(c);
@@ -37,6 +44,8 @@ public class Parentesis {
                 }
             }
         }
+        // Solo puede estar bien si he eliminado todos los signos de apertura. Podría se
+        // que quedara al algún signo de apertura, por ejemplo (){
         return cola.isEmpty();
     }
 
