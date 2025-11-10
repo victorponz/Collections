@@ -8,16 +8,17 @@ public class Sorteo {
     }
 
     public static Map<Integer, Integer> terminaciones(String[] boletos) {
-        Map<Integer, Integer> terminaciones = new HashMap<Integer, Integer>();
+        Map<Integer, Integer> terminaciones = new HashMap<>();
         int terminacion;
         Integer actual;
         for (String boleto : boletos) {
+            //Convertimos el carácter a Integer
             terminacion = Integer.parseInt("" + boleto.charAt(boleto.length() - 1));
-            actual = terminaciones.get(terminacion);
-            if (actual == null)
-                terminaciones.put(terminacion, 1);
-            else
-                terminaciones.put(terminacion, ++actual);
+            // Si la terminación todavía no existe, la iniciamos a 0 y luego sumamos 1 tanto si
+            // existe como si no
+            terminaciones.put(terminacion,
+                            terminaciones.getOrDefault(terminacion, 0) // cuántas hay ya o 0 Por defecto
+                            + 1); // aumentamos en 1 en todo caso
         }
 
         return terminaciones;
