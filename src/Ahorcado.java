@@ -22,10 +22,10 @@ public class Ahorcado {
             // Si la letra ya ha sido jugada, no hacemos nada
             if (listaLetrasJugadas.contains(letra)){
                 continue;
-            } else {
-                // Añadimos la letra jugada para no volver a comprobar
-                listaLetrasJugadas.add(letra);
             }
+            // Añadimos la letra jugada para no volver a comprobar
+            listaLetrasJugadas.add(letra);
+
 
             if (listaLetrasOcultas.contains(letra)){
                 // si la letra está entre las ocultas, la eliminamos para no volver a procesarla
