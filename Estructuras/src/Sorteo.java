@@ -10,7 +10,6 @@ public class Sorteo {
     public static Map<Integer, Integer> terminaciones(String[] boletos) {
         Map<Integer, Integer> terminaciones = new HashMap<>();
         int terminacion;
-        Integer actual;
         for (String boleto : boletos) {
             //Convertimos el carácter a Integer
             terminacion = Integer.parseInt("" + boleto.charAt(boleto.length() - 1));
