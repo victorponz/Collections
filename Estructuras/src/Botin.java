@@ -12,8 +12,8 @@ public class Botin {
 
     public static  Map<Integer, ArrayList<Integer>> repartir(int participantes, int[] billetes) {
         // En este mapa nos guardamos el número de ladrón como clave y como valor una cadena con los billetes
-        Map<Integer, ArrayList<Integer>> reparto = new HashMap<>();
-        ArrayList<Integer> botin;
+        Map<Integer, ArrayList<Integer>> botin = new HashMap<>();
+        ArrayList<Integer> botinLadronActual;
         for (int i = 0; i < billetes.length; i++) {
             /*
             La única dificultad es hacer el reparto circular y se consigue usando el operador '%'
@@ -27,11 +27,11 @@ public class Botin {
                  10 % 4 = 2
 
             */
-            botin = reparto.getOrDefault(i % participantes, new ArrayList<>());
+            botinLadronActual = botin.getOrDefault(i % participantes, new ArrayList<>());
             //Añadimos el billete actual a la lista de loa billetes del ladrón que le toca el turno
-            botin.add(billetes[i]);
-            reparto.put(i % participantes, botin);
+            botinLadronActual.add(billetes[i]);
+            botin.put(i % participantes, botinLadronActual);
         }
-        return reparto;
+        return botin;
     }
 }
