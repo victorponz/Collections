@@ -20,7 +20,7 @@ public class Portales {
         int index = 0;
         for (int i = 0; i < portals.size(); i++) {
             // Calcular el mínimo desde el actual y en valor absoluto
-            // Como está ordenador de menor a mayor, si dos portales están a la misma distancia
+            // Como está ordenado de menor a mayor, si dos portales están a la misma distancia,
             // el siguiente será el mayor
             diff = Math.abs(portals.get(i) - desde);
             if (diff <= min ){
@@ -30,16 +30,19 @@ public class Portales {
         }
         return portals.get(index);
     }
-    public static String repartir(int aterriza, ArrayList<Integer> portales) {
+    public static List<Integer> repartir(int aterriza, ArrayList<Integer> portales) {
         String result = "";
         int actual = aterriza;
+        List<Integer> reparto = new ArrayList<>();
         Collections.sort(portales);
         while (!portales.isEmpty()) {
             actual = siguiente(portales, actual);
-            result += actual + " ";
+            reparto.add(actual);
+            // Es importante hacer `Integer.valueOf(actual)` porque de lo contrario intenta
+            // eliminar el elemento actual como índice y no elimina el número en sí
             portales.remove(Integer.valueOf(actual));
         }
-        return result;
+        return reparto;
     }
 
 }
