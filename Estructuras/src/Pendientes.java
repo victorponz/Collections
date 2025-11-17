@@ -8,12 +8,12 @@ public class Pendientes {
         Map<Integer, Integer> mapa = new HashMap<>();
         int parejas = 0;
         int cuantosIguales;
-        // Hacemos un for por cada clave del array
+        // Hacemos un for por cada clave del array. La clave es el número del pendiente
         for (int pendiente : pendientes) {
             // Buscamos cuántos hay y si no está todavía el pendiente en el mapa, inicializamos a 0
             cuantosIguales = mapa.getOrDefault(pendiente, 0);
 
-            //Ya solo falta ponerlo en el mapa, aumentando en contador de pendientes iguales
+            //Ya solo falta ponerlo en el mapa, aumentando el contador de pendientes iguales
             mapa.put(pendiente, cuantosIguales + 1);
         }
         // Ahora sacamos todos los valores
