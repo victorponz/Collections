@@ -3,7 +3,7 @@ import java.util.*;
 
 public class Anagrams {
     public static void main(String[] args) throws IOException {
-        String res = anagrams(15);
+        String res = anagrams(4);
         System.out.println(res);
     }
 
@@ -26,6 +26,9 @@ public class Anagrams {
             List<String> l = m.getOrDefault(alpha, new ArrayList<>());
             // Independientemente de que exista o no, añadimos la palabra a la lista de anagramas
             l.add(word);
+            if (word.equals("mala")){
+                System.out.println("mala");
+            }
             // Y no nos olvidemos de actualizar la lista en el mapa
             m.put(alpha, l);
         }
