@@ -11,14 +11,16 @@ public class Ahorcado {
     Esta versión hace uso de ArrayList para almacenar las letras de la palabra
      */
     public static int ahorcado(int numFallos, String palabraOculta, String letrasPropuestas){
-        // listaLetrasOcultas contiene los caracteres de palabraOculta pero sin repetir ninguna.
+        // letrasOcultas contiene los caracteres de palabraOculta pero sin repetir ninguna.
         // De esta forma, cuando dicen una letra repetida, no se cuenta como fallo
         List<Character> letrasOcultas = new ArrayList<>();
         for (Character c: palabraOculta.toCharArray()){
             // Solo la pongo en la lista si no lo está ya
             if (!letrasOcultas.contains(c)) letrasOcultas.add(c);
         }
-        // listaLetrasJugadas guarda las letras que se han ido jugando.
+        // Al acabar el `for`, `letrasOcultas` tendrá las letras sin repetir ninguna
+
+        // letrasJugadas guardará las letras que se han ido jugando
         List<Character> letrasJugadas = new ArrayList<>();
         int fallos = 0;
 
@@ -51,21 +53,25 @@ public class Ahorcado {
         List<Character>  letras = new ArrayList<>();
         // Convertimos palabraOculta a Mapa para facilitar la búsqueda
         Map<Character, Integer> mapa = new HashMap<>();
-        List<Character>  lista = new ArrayList<>();
+        List<Character>  letrasJugadas = new ArrayList<>();
 
         int seRepite;
         int fallos = 0;
+        // Creamos un mapa con clave la letra y como valor cuántas veces se repite,
+        // aunque este último dato realmente no importa.
         for (char letra : palabraOculta.toCharArray()){
             seRepite = mapa.getOrDefault(letra, 0);
             mapa.put(letra, seRepite + 1);
         }
+        // El mapa tiene todas las letras sin repetir ninguna
+
         // Ahora recorremos las letrasPropuestas para comprobar si vaciamos el mapa con
         // la palabra oculta
         for (char letra : letrasPropuestas.toCharArray()){
-            if (lista.contains(letra)){
+            if (letrasJugadas.contains(letra)){
                 continue;
             }
-            lista.add(letra);
+            letrasJugadas.add(letra);
             if (mapa.containsKey(letra)){
                 mapa.remove(letra);
             }else{
