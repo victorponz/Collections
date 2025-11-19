@@ -7,13 +7,17 @@ public class Ahorcado {
     public static void main(String[] args) {
         System.out.println(ahorcado(7, "hola", "laho"));
     }
+    /*
+    Esta versión hace uso de ArrayList para almacenar las letras de la palabra
+     */
     public static int ahorcado(int numFallos, String palabraOculta, String letrasPropuestas){
         // listaLetrasOcultas contiene los caracteres de palabraOculta pero sin repetir ninguna.
         // De esta forma, cuando dicen una letra repetida, no se cuenta como fallo
-        List<Character> listaLetrasOcultas = new ArrayList<>(palabraOculta.chars()
-                .mapToObj(c -> (char) c)
-                .distinct() // Que no repita caracteres
-                .toList()); // Java 16+
+        List<Character> listaLetrasOcultas = new ArrayList<>();
+        for (Character c: palabraOculta.toCharArray()){
+            // Solo la pongo en la lista si no lo está ya
+            if (!listaLetrasOcultas.contains(c)) listaLetrasOcultas.add(c);
+        }
         // listaLetrasJugadas guarda las letras que se han ido jugando.
         List<Character> listaLetrasJugadas = new ArrayList<>();
         int fallos = 0;
@@ -23,9 +27,8 @@ public class Ahorcado {
             if (listaLetrasJugadas.contains(letra)){
                 continue;
             }
-            // Añadimos la letra jugada para no volver a comprobar
+            // Añadimos la letra jugada para ya no volver a comprobarla
             listaLetrasJugadas.add(letra);
-
 
             if (listaLetrasOcultas.contains(letra)){
                 // si la letra está entre las ocultas, la eliminamos para no volver a procesarla
@@ -41,6 +44,9 @@ public class Ahorcado {
         else if (listaLetrasOcultas.isEmpty()) return 1; // Gana
         else return 3; // En proceso
     }
+    /*
+    Esta versión usa un HashMap para almacenar como clave la letra y como valor, las veces que se repite
+     */
     public static int ahorcado2 (int numFallos, String palabraOculta, String letrasPropuestas){
         List<Character>  letras = new ArrayList<>();
         // Convertimos palabraOculta a Mapa para facilitar la búsqueda
