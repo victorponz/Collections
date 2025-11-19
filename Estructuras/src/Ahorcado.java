@@ -22,6 +22,8 @@ public class Ahorcado {
 
         // letrasJugadas guardará las letras que se han ido jugando
         List<Character> letrasJugadas = new ArrayList<>();
+
+        //Esta variable sumará 1 cuando la letra propuesta no esté en `letrasOcultas`
         int fallos = 0;
 
         for (char letra : letrasPropuestas.toCharArray()){
