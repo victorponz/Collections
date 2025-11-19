@@ -13,26 +13,26 @@ public class Ahorcado {
     public static int ahorcado(int numFallos, String palabraOculta, String letrasPropuestas){
         // listaLetrasOcultas contiene los caracteres de palabraOculta pero sin repetir ninguna.
         // De esta forma, cuando dicen una letra repetida, no se cuenta como fallo
-        List<Character> listaLetrasOcultas = new ArrayList<>();
+        List<Character> letrasOcultas = new ArrayList<>();
         for (Character c: palabraOculta.toCharArray()){
             // Solo la pongo en la lista si no lo está ya
-            if (!listaLetrasOcultas.contains(c)) listaLetrasOcultas.add(c);
+            if (!letrasOcultas.contains(c)) letrasOcultas.add(c);
         }
         // listaLetrasJugadas guarda las letras que se han ido jugando.
-        List<Character> listaLetrasJugadas = new ArrayList<>();
+        List<Character> letrasJugadas = new ArrayList<>();
         int fallos = 0;
 
         for (char letra : letrasPropuestas.toCharArray()){
             // Si la letra ya ha sido jugada, no hacemos nada
-            if (listaLetrasJugadas.contains(letra)){
+            if (letrasJugadas.contains(letra)){
                 continue;
             }
             // Añadimos la letra jugada para ya no volver a comprobarla
-            listaLetrasJugadas.add(letra);
+            letrasJugadas.add(letra);
 
-            if (listaLetrasOcultas.contains(letra)){
+            if (letrasOcultas.contains(letra)){
                 // si la letra está entre las ocultas, la eliminamos para no volver a procesarla
-                listaLetrasOcultas.remove ((Character) letra);
+                letrasOcultas.remove ((Character) letra);
             }else{
                 // La letra no está en la palabra oculta
                 fallos++;
@@ -41,7 +41,7 @@ public class Ahorcado {
             }
         }
         if (fallos >= numFallos) return 2; // Ahorcado
-        else if (listaLetrasOcultas.isEmpty()) return 1; // Gana
+        else if (letrasOcultas.isEmpty()) return 1; // Gana
         else return 3; // En proceso
     }
     /*
