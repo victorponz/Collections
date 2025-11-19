@@ -20,8 +20,15 @@ public class Pendientes {
         for (Integer cuantos : mapa.values()) {
             // Y para contar cuántas parejas hay, solo hay que dividir entre 2 de tal forma que
             // los picos de 1 no los contamos
+            /*
+            4 1 -> 1 / 2 = 0 parejas
+            5 2 -> 2 / 2 = 1 pareja
+            6 3 -> 3 / 2 = 1 pareja
+            7 4 -> 4 / 2 = 2 parejas
+             */
             parejas += cuantos / 2;
         }
         return parejas;
     }
+
 }
