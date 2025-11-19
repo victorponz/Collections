@@ -10,7 +10,6 @@ public class Sorteo {
     public static Map<Integer, Integer> terminaciones(String[] boletos) {
         Map<Integer, Integer> terminaciones = new HashMap<>();
         int terminacion;
-        Integer actual;
         for (String boleto : boletos) {
             //Convertimos el carácter a Integer
             terminacion = Integer.parseInt("" + boleto.charAt(boleto.length() - 1));
@@ -19,6 +18,15 @@ public class Sorteo {
             terminaciones.put(terminacion,
                             terminaciones.getOrDefault(terminacion, 0) // cuántas hay ya o 0 Por defecto
                             + 1); // aumentamos en 1 en todo caso
+            /*
+            El código de arriba equivale a este, así que usa el que quieras
+            Integer cuantos = terminaciones.get(terminacion);
+            if (cuantos == null){
+                terminaciones.put(terminacion, 1);
+            }else{
+                terminaciones.put(terminacion, cuantos + 1);
+            }
+             */
         }
 
         return terminaciones;

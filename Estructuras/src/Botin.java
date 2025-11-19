@@ -14,6 +14,7 @@ public class Botin {
         // En este mapa nos guardamos el número de ladrón como clave y como valor una cadena con los billetes
         Map<Integer, ArrayList<Integer>> reparto = new HashMap<>();
         ArrayList<Integer> botinLadronActual;
+
         for (int i = 0; i < billetes.length; i++) {
             /*
             La única dificultad es hacer el reparto circular y se consigue usando el operador '%'
