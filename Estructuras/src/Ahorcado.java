@@ -1,7 +1,4 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Ahorcado {
     public static void main(String[] args) {
@@ -19,6 +16,13 @@ public class Ahorcado {
             if (!letrasOcultas.contains(c)) letrasOcultas.add(c);
         }
         // Al acabar el `for`, `letrasOcultas` tendrá las letras sin repetir ninguna
+        /*
+        También se hubiera podido utilizar un Set, que es un tipo de estructura que no almacena duplicados
+        Set<Character> letrasOcultasSet = new HashSet<>();
+        for (Character c: palabraOculta.toCharArray()){
+            letrasOcultasSet.add(c);
+        }
+         */
 
         // letrasJugadas guardará las letras que se han ido jugando
         List<Character> letrasJugadas = new ArrayList<>();
