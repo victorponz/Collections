@@ -45,7 +45,7 @@ public class Ahorcado {
                 // La letra no está en la palabra oculta
                 fallos++;
                 // Si llegamos a `numFallos` ya no hace falta continuar
-                return 2;
+                if (fallos >= numFallos) return 2;
             }
         }
         if (letrasOcultas.isEmpty()) return 1; // Gana
