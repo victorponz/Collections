@@ -7,7 +7,7 @@ public class Ahorcado {
     /*
     Esta versión hace uso de ArrayList para almacenar las letras de la palabra
      */
-    public static int ahorcado(int numFallos, String palabraOculta, String letrasPropuestas){
+    public static int ahorcado(int maxFallos, String palabraOculta, String letrasPropuestas){
         // letrasOcultas contiene los caracteres de palabraOculta pero sin repetir ninguna.
         // De esta forma, cuando dicen una letra repetida, no se cuenta como fallo
         List<Character> letrasOcultas = new ArrayList<>();
@@ -45,7 +45,7 @@ public class Ahorcado {
                 // La letra no está en la palabra oculta
                 fallos++;
                 // Si llegamos a `numFallos` ya no hace falta continuar
-                if (fallos >= numFallos) return 2;
+                if (fallos >= maxFallos) return 2;
             }
         }
         if (letrasOcultas.isEmpty()) return 1; // Gana
