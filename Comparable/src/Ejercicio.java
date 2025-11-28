@@ -36,7 +36,7 @@ class Pais implements Comparable<Pais>{
     }
     @Override
     public int compareTo(Pais other){
-        return other.getAnalfabetos() - this.analfabetos;
+        return this.analfabetos - other.getAnalfabetos();
     }
 }
 public class Ejercicio {
@@ -50,6 +50,8 @@ public class Ejercicio {
             datos = linea.split(",");
             paises.add(new Pais(datos[5], Integer.parseInt(datos[8])));
         }
-
+        paises.stream()
+                .sorted()
+                .forEach(System.out::println);
     }
 }
