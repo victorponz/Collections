@@ -23,16 +23,6 @@ public class NinosBuenos {
 
     public static void main(String[] args) {
         ArrayList<Kid> ninos = new ArrayList<>();
-        ninos.add(new Kid(80, 2));
-        ninos.add(new Kid(100, 12));
-        ninos.add(new Kid(100, 1));
-        System.out.println(repartir(ninos));
-        ninos.clear();
-        ninos.add(new Kid(1, 1));
-        ninos.add(new Kid(1, 1));
-        System.out.println(repartir(ninos));
-
-        ninos.clear();
         ninos.add(new Kid(90, 100));
         ninos.add(new Kid(90, 80));
         ninos.add(new Kid(80, 100));
