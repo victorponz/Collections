@@ -21,14 +21,6 @@ class Kid implements Comparable<Kid>{
 
 public class NinosBuenos {
 
-    private static String repartir(ArrayList<Kid> listaNinyos){
-        Collections.sort(listaNinyos);
-        StringBuilder orden = new StringBuilder();
-        for (int i = listaNinyos.size() - 1; i >= 0; i--)
-            orden.append(listaNinyos.get(i)).append("\n");
-        return orden.toString();
-    }
-
     public static void main(String[] args) {
         ArrayList<Kid> ninos = new ArrayList<>();
         ninos.add(new Kid(80, 2));
@@ -47,7 +39,7 @@ public class NinosBuenos {
         ninos.add(new Kid(70, 90));
         ninos.add(new Kid(70, 80));
 
-        System.out.println(repartir(ninos));
+        ninos.stream.sorted.forEach(System.out::println);
     }
 
     public static void mainAceptaElReto(String[] args) {
