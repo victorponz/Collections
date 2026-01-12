@@ -11,6 +11,7 @@ class Localidad implements Comparable<Localidad>{
         this.invertido = invertido;
         this.ganado = ganado;
     }
+    @Override
     public String toString() {
         return invertido + " " + ganado;
     }
@@ -60,42 +61,5 @@ public class JusticiaLoteria {
             System.out.println("SÍ");
         else
             System.out.println("NO");
-
-
-   }
-
-    public static void mainAceptaElReto(String[] args) {
-
-        Scanner s = new Scanner(System.in);
-
-        int localidades;
-        boolean justo;
-        ArrayList<Localidad> listaLocalidades = new ArrayList<>();
-       
-        while (true) {
-
-            localidades = s.nextInt();
-            if (localidades == 0) break;
-
-            justo = true;
-            for (int i = 0; i < localidades; i++)
-                listaLocalidades.add(new Localidad(s.nextInt(), s.nextInt()));
-
-            Collections.sort(listaLocalidades);
-
-            for (int i = 0; i < listaLocalidades.size() - 1 && justo; i++) {
-                Localidad actual = listaLocalidades.get(i);
-                Localidad next   = listaLocalidades.get(i + 1);
-                if (actual.invertido == next.invertido)
-                    justo = actual.ganado >= next.ganado;
-                else
-                    justo = actual.ganado > next.ganado;
-            }
-
-            listaLocalidades.clear();
-            System.out.println( (justo) ? "SI" : "NO" );
-        }
-
     }
-
 }

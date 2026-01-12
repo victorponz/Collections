@@ -31,33 +31,4 @@ public class NinosBuenos {
 
         ninos.stream().sorted().forEach(System.out::println);
     }
-
-    public static void mainAceptaElReto(String[] args) {
-
-        final Scanner s = new Scanner(System.in);
-
-        int ninyos;
-        ArrayList<Kid> listaNinyos = new ArrayList<>();
-        while (true) {
-
-            ninyos = s.nextInt();
-            if (ninyos == 0) break;
-
-            for (int i = 0; i < ninyos; i++) {
-                int b = s.nextInt();
-                int p = s.nextInt();
-                listaNinyos.add(new Kid(b, p));
-            }
-
-            Collections.sort(listaNinyos);
-
-            for (int i = listaNinyos.size() - 1; i >= 0; i--)
-                System.out.println(listaNinyos.get(i));
-
-            listaNinyos.clear();
-            System.out.println();
-        }
-
-    }
-
 }

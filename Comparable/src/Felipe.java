@@ -55,23 +55,4 @@ public class Felipe {
         tareas.add((new Tarea(30, 2)));
         tareas.stream().sorted().forEach(System.out::println);
     }
-    public static void mainAceptaElReto(String[] args) {
-
-        final Scanner s = new Scanner(System.in);
-
-        List<Tarea> tareas = new ArrayList<>();
-
-        while (true) {
-            int n = s.nextInt();
-            if (n == 0) break;
-            for (int i = 0; i < n; i++) {
-                tareas.add(new Tarea(s.nextInt(), s.nextInt()));
-            }
-            System.out.println(ordenar(tareas));
-            System.out.println("---");
-            tareas.clear();
-        }
-
-    }
-
 }
