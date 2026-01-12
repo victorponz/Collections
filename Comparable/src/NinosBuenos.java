@@ -8,6 +8,7 @@ class Kid implements Comparable<Kid>{
         this.bueno = bueno;
         this.pesoRegalo = pesoRegalo;
     }
+    @Override
     public String toString() {
         return bueno + " " + pesoRegalo;
     }
