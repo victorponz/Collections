@@ -30,7 +30,7 @@ public class JusticiaLoteria {
             if (actual.invertido == next.invertido)
                 //Si ha invertido lo mismo que el siguiente, debe haber ganado más o lo mismo que el siguiente
                 justo = (actual.ganado >= next.ganado);
-            else //Como ha invertido más (porque está ordenado de mayor a menor) debe haber ganado más
+            else //Como ha invertido más (porque está ordenado de mayor a menor) debe haber ganado más.
                 justo = (actual.ganado > next.ganado);
             // En el momento que no sea justo, ya podemos acabar
             if (!justo) break;
