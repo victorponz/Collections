@@ -29,9 +29,9 @@ public class JusticiaLoteria {
             Localidad next   = listaLocalidades.get(i + 1);
             if (actual.invertido == next.invertido)
                 //Si ha invertido lo mismo que el siguiente, debe haber ganado más o lo mismo que el siguiente
-                justo = actual.ganado >= next.ganado;
+                justo = (actual.ganado >= next.ganado);
             else //Como ha invertido más (está ordenado de mayor a menor) debe haber ganado más
-                justo = actual.ganado > next.ganado;
+                justo = (actual.ganado > next.ganado);
             if (!justo) break;
         }
         return justo;
