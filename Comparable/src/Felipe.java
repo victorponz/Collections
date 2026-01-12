@@ -44,31 +44,16 @@ class Tarea implements Comparable<Tarea>{
 }
 
 public class Felipe {
-    private static String ordenar(List<Tarea> tareas){
-        StringBuilder sb = new StringBuilder();
-        Collections.sort(tareas);
-        for (Tarea t:tareas) {
-            sb.append(t).append("\n");
-        }
-     
-        return sb.toString();
-    }
-
     public static void main(String[] args) {
         List<Tarea>  tareas = new ArrayList<>();
         Tarea t1 = new Tarea(1, 6);
-
         tareas.add(t1);
-
         Tarea t2 = new Tarea(2, 4);
         tareas.add(t2);
-        tareas.add(new Tarea(3, 5));
-        //System.out.println(ordenar(tareas));
-
-        //tareas = new ArrayList<>();
+        tareas.add(new Tarea(3, 5));       
         tareas.add(new Tarea(30, 7));
         tareas.add((new Tarea(30, 2)));
-        System.out.println(ordenar(tareas));
+        tareas.stream().sorted().forEach(System.out::println);
     }
     public static void mainAceptaElReto(String[] args) {
 
