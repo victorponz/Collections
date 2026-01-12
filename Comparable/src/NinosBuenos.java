@@ -29,7 +29,7 @@ public class NinosBuenos {
         ninos.add(new Kid(70, 90));
         ninos.add(new Kid(70, 80));
 
-        ninos.stream.sorted.forEach(System.out::println);
+        ninos.stream().sorted().forEach(System.out::println);
     }
 
     public static void mainAceptaElReto(String[] args) {
