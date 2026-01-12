@@ -27,14 +27,6 @@ class Objeto implements Comparable<Objeto> {
 }
 
 public class Tutankamon {
-    private static String ordenar(List<Objeto> objetos){
-        StringBuilder sb = new StringBuilder();
-        Collections.sort(objetos);
-        for (Objeto objeto : objetos) {
-            sb.append(objeto.nombre).append(" ");
-        }
-        return sb.toString();
-    }
     public static void main(String[] args) {
         List<Objeto> inventario = new ArrayList<>();
         int indice = 0;
@@ -43,7 +35,7 @@ public class Tutankamon {
         inventario.add(new Objeto(indice++, "sarcofago", 1000, 1000));
         inventario.add(new Objeto(indice++, "mascara", 1000, 10));
         inventario.add(new Objeto(indice++, "arco", 10, 2));
-        System.out.println(ordenar(inventario));
+        inventario.stream().sorted().forEach(System.out::println);
     }
 
     public static void mainAceptaElReto(String[] args) {
