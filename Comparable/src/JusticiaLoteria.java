@@ -1,10 +1,5 @@
 import java.util.*;
 
-/**
- * @author Rubén Saiz
- * 23/10/2019
- */
-
 class Localidad implements Comparable<Localidad>{
     int invertido, ganado;
     Localidad(int invertido, int ganado){
