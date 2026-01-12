@@ -31,4 +31,9 @@ public class Pendientes {
         return parejas;
     }
 
+    public static void main(String[] args) {
+        System.out.println(parejasDePendientes(new int[]{1, 3, 3, 1, 1, 5, 5, 5}));
+
+    }
+
 }
