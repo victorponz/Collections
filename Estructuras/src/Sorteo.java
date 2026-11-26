@@ -12,7 +12,7 @@ public class Sorteo {
         int terminacion;
         for (String boleto : boletos) {
             //Convertimos el carácter a Integer
-            terminacion = boleto % 10; // Me quedo con el resto de dividir entre 10, es decir, el último dígito
+            terminacion = Integer.parseInt(boleto) % 10; // Me quedo con el resto de dividir entre 10, es decir, el último dígito
             // Si la terminación todavía no existe, la iniciamos a 0 y luego sumamos 1 tanto si
             // existe como si no
             terminaciones.put(terminacion,
