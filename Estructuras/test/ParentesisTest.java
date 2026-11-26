@@ -14,7 +14,9 @@ class ParentesisTest {
         assertFalse(Parentesis.esBalanceado("[({hola} esto NO está )] bien("));
         assertFalse(Parentesis.esBalanceado("(esto tampoco [es{}tá]{(bien)}"));
         assertFalse(Parentesis.esBalanceado("(esto tampoco [es{}tá{(bien)}"));
-        assertFalse(Parentesis.esBalanceado("(y esto tampoco)("));
+        assertFalse(Parentesis.esBalanceado("(esto tampoco)("));
+        assertFalse(Parentesis.esBalanceado(")(y esto tampoco)("));
+
     }
 
 }
