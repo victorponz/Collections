@@ -2,7 +2,24 @@ import java.util.*;
 
 public class Ahorcado {
     public static void main(String[] args) {
-        System.out.println(ahorcado(7, "hola", "laho"));
+        int numFallos = 0;
+        int result;
+        List<String> palabrasJugadas = new ArrayList<>();
+        String palabraPropuesta = "";
+        Scanner sc = new Scanner(System.in);
+        while (numFallos <= 4){
+            palabraPropuesta += sc.nextLine();
+            if (!palabrasJugadas.contains(palabraPropuesta)){
+                palabrasJugadas.add(palabraPropuesta    );
+                result = ahorcado(4,  "hola", palabraPropuesta);
+                if (result == 4){
+                    numFallos++;
+                }
+            }
+
+            System.out.println(numFallos);
+        }
+        //System.out.println(ahorcado(7, "hola", "halo"));
     }
     /*
     Esta versión hace uso de ArrayList para almacenar las letras de la palabra
@@ -45,7 +62,11 @@ public class Ahorcado {
                 // La letra no está en la palabra oculta
                 fallos++;
                 // Si llegamos a `numFallos` ya no hace falta continuar
-                if (fallos >= maxFallos) return 2;
+                if (fallos >= maxFallos){
+                    return 2;
+                }else{
+                    return 4;
+                }
             }
         }
         if (letrasOcultas.isEmpty()) return 1; // Gana
