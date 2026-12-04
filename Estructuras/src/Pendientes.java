@@ -15,6 +15,11 @@ public class Pendientes {
 
             //Ya solo falta ponerlo en el mapa, aumentando el contador de pendientes iguales
             mapa.put(pendiente, cuantosIguales + 1);
+
+            /*
+            En una sola instrucción
+            mapa.put(pendiente, mapa.getOrDefault(pendiente, 0) + 1);
+             */
         }
         // Ahora sacamos todos los valores
         for (Integer cuantos : mapa.values()) {
