@@ -12,11 +12,11 @@ public class DibujoAhorcado {
                 "                                                                                                      \n" +
                 "                                                                                                      \n" +
                 "                                                                                                      ");
-        /*for (int i = 0; i <= 6; i++) {
+        for (int i = 0; i <= 6; i++) {
             System.out.println("Fallos: " + i);
             System.out.println(dibujarAhorcado(i));
             System.out.println("------------------------");
-        }*/
+        }
     }
 
     public static String dibujarAhorcado(int fallos) {

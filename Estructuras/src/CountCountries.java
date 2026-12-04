@@ -23,8 +23,8 @@ public class CountCountries {
             map.put(pais, cuantos + 1);
             /*
             Se podría hacer con una sola instrucción
-            map.put(splittedLine[6], // y el 7º campo del csv guarda el país del alumno
-                    map.getOrDefault(splittedLine[6] , 0)  // si no está, se inicia a 0
+            map.put(pais,
+                    map.getOrDefault(pais, 0)  // si no está, se inicia a 0
                     + 1); // Y se suma 1 esté o no esté el país
                     // Y finalmente se añade al mapa
 
